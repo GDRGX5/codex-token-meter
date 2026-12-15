@@ -30,7 +30,7 @@ from urllib.parse import parse_qs, urlparse
 
 
 APP_NAME = "ChatGPT / Codex Token Meter"
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 DEFAULT_PRICES = Path(__file__).with_name("prices.json")
 WEB_ROOT = Path(__file__).with_name("web")
 
@@ -495,14 +495,9 @@ def load_raw_events(
                 # Most JSONL lines contain messages or tool output and can be very
                 # large. Avoid decoding chat content; only parse the three small
                 # event types needed for metering.
-                if not any(
-                    marker in line
-                    for marker in (
-                        '"type":"session_meta"',
-                        '"type":"turn_context"',
-                        '"type":"token_count"',
-                    )
-                ):
+                if not any(marker in line for marker in (
+                    '"session_meta"', '"turn_context"', '"token_count"'
+                )):
                     continue
                 try:
                     event = json.loads(line)

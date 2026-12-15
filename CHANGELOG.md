@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 - 2026-12-15
+
+- Added GPT-6.3 Astra Standard pricing, including cached input, 30-minute cache writes and long-context rates above 272,000 input tokens.
+- Fixed missing usage when Codex JSONL events include whitespace around field separators.
+- Added regression tests for pricing boundaries, model matching, CLI reports and dashboard data.
+
 ## 1.5.0 - 2026-11-22
 
 - Added standard USD estimates for GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra, including long-context pricing.

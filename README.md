@@ -12,6 +12,8 @@ open the included local dashboard in a browser.
 The cost shown here is only an API price estimate. It is not your ChatGPT bill
 and it does not affect your subscription limits.
 
+**[Version 1.6.0](CHANGELOG.md)** adds GPT-6.3 Astra estimates and reads Codex JSONL events with spaces around field separators.
+
 ## What it shows
 
 - Input, cached-input, cache-write, output, reasoning, and total tokens
@@ -112,7 +114,18 @@ The estimate covers text tokens only. It does not include separate charges for
 tools, web search, computer use, images, audio, video, storage, or regional
 processing.
 
-Pricing references:
+### [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) (`gpt-6.3-astra`)
+
+Standard USD rates per million text tokens apply to the entire request based on total input, including cached tokens.
+
+| Input tokens per request | Uncached input | Cached input | 30-minute write | Output |
+| --- | ---: | ---: | ---: | ---: |
+| Up to 272,000 | $8 | $0.40 | $10 | $40 |
+| Over 272,000 | $16 | $0.80 | $20 | $60 |
+
+The meter assumes 30-minute cache writes. It does not distinguish 12-hour writes.
+
+### Other pricing references
 
 - [GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra](https://developers.openai.com/api/docs/pricing) use Standard rates and 30-minute cache-write pricing.
 - [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
